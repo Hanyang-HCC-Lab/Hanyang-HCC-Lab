@@ -1,5 +1,10 @@
 [
   {
+    "index": 115,
+    "date": "Dec. 2026",
+    "content": "Our three papers <i>\"GalleryChat: Structured Context Accumulation for Designers' Shifting Vagueness\"</i>, <i>\"Shaping Deliberation, Owning the Decision: Examining Manipulation Risks in Multi-Turn Personal Guidance with LLMs\"</i>, and <i>\"‘That’s Not Quite What I Meant’: User-Agent Alignment through Externalized Value-Grounded Interpretations in Conversational Shopping\"</i> have been accepted to CHI 2027."
+  },
+  {
     "index": 114,
     "date": "Nov. 2026",
     "content": "Our paper <i>\"VRS-LLM: Personalized Prediction of Virtual Reality Sickness Using Large Language Models Based on Multimodal Time-Series Data\"</i> has been accepted to Springer Virtual Reality."
