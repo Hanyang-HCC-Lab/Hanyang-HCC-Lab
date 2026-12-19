@@ -128,7 +128,8 @@
     ],
     "link": {
       "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2026/20260824082516477-2026_CIKM_PALETTE.pdf",
-      "DOI": "https://doi.org/10.1145/3799682.3840043"
+      "DOI": "https://doi.org/10.1145/3799682.3840043",
+      "presentation": "https://youtu.be/xTJcGtOPzmU"
     },
     "acceptance_rate": {
       "AR": 30.9
