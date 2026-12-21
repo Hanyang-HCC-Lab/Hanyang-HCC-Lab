@@ -1,6 +1,6 @@
 [
   {
-    "index": 161,
+    "index": 162,
     "year": 2027,
     "title": "JARVIS: Agent-Based Iterative Refinement for Cross-Partisan Acceptability of AI-Generated News Images",
     "author": "Sohyun Park, Seungwan Jin, Beejin Son, Kyungsik Han.",
@@ -15,7 +15,7 @@
     "additional": {}
   },
   {
-    "index": 160,
+    "index": 161,
     "year": 2027,
     "title": "CHORAL: A Multi-Agent Scaffold for Longitudinal Prognostic Reasoning from Patient-Generated Health Data",
     "author": "Youngji Koh, Esther Kang, Gyuna Kim, Seungwan Jin, Hyunsoo Lee, Kyungsik Han, Uichin Lee.",
@@ -32,7 +32,7 @@
     "additional": {}
   },
   {
-    "index": 159,
+    "index": 160,
     "year": 2027,
     "title": "“That’s Not Quite What I Meant”: User-Agent Alignment through Externalized Value-Grounded Interpretations in Conversational Shopping",
     "author": "Haein Yeo*, Taehyung Noh*, Beejin Son, Sieun Kim, JuYeon Lee, Jiwon Chung, Taehyun Ha, Hwaran Lee, Hwajung Hong, Kyungsik Han (*equal contribution).",
@@ -47,7 +47,7 @@
     "additional": {}
   },
   {
-    "index": 158,
+    "index": 159,
     "year": 2027,
     "title": "Shaping Deliberation, Owning the Decision: Examining Manipulation Risks in Multi-Turn Personal Guidance with LLMs",
     "author": "Haein Yeo, Junghyun Kim, Kyungsik Han.",
@@ -62,7 +62,7 @@
     "additional": {}
   },
   {
-    "index": 157,
+    "index": 158,
     "year": 2027,
     "title": "GalleryChat: Structured Context Accumulation for Designers' Shifting Vagueness.",
     "author": "Myungjin Kim, Changu Lee, Jonghyeon Noh, Kyungsik Han, Bogoan Kim.",
@@ -72,6 +72,21 @@
     "tags": ["hai", "fashion", "nlp"],
     "link": {},
     "acceptance_rate": {},
+    "award": {},
+    "oral_acceptance_rate": {},
+    "additional": {}
+  },
+  {
+    "index": 157,
+    "year": 2027,
+    "title": "Investigating Theory-Guided Cognitive Space Inference from Academic Search Sessions Using Large Language Models",
+    "author": "Dayoung Jeong, Kyungsik Han.",
+    "venue": "ACM International Conference on Web Search and Data Mining (WSDM).",
+    "date": "February 2027.",
+    "kImpact": ["컴퓨터공학분야 우수국제학술대회"],
+    "tags": ["dm", "nlp"],
+    "link": {},
+    "acceptance_rate": {"AR": 24.8},
     "award": {},
     "oral_acceptance_rate": {},
     "additional": {}
