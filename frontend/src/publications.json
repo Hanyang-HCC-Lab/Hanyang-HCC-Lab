@@ -1,5 +1,37 @@
 [
   {
+    "index": 161,
+    "year": 2027,
+    "title": "JARVIS: Agent-Based Iterative Refinement for Cross-Partisan Acceptability of AI-Generated News Images",
+    "author": "Sohyun Park, Seungwan Jin, Beejin Son, Kyungsik Han.",
+    "venue": "Information Processing & Management.",
+    "date": "2027.",
+    "kImpact": ["Q1, IF = 8.1"],
+    "tags": ["hai", "social", "cv"],
+    "link": {},
+    "acceptance_rate": {},
+    "award": {},
+    "oral_acceptance_rate": {},
+    "additional": {}
+  },
+  {
+    "index": 160,
+    "year": 2027,
+    "title": "CHORAL: A Multi-Agent Scaffold for Longitudinal Prognostic Reasoning from Patient-Generated Health Data",
+    "author": "Youngji Koh, Esther Kang, Gyuna Kim, Seungwan Jin, Hyunsoo Lee, Kyungsik Han, Uichin Lee.",
+    "venue": "ACM International Conference on Human Factors in Computing Systems (CHI).",
+    "date": "May 2027.",
+    "kImpact": ["컴퓨터공학분야 우수국제학술대회"],
+    "tags": ["hai", "health", "nlp"],
+    "link": {
+      "paper": "https://arxiv.org/abs/2611.32044"
+    },
+    "acceptance_rate": {},
+    "award": {},
+    "oral_acceptance_rate": {},
+    "additional": {}
+  },
+  {
     "index": 159,
     "year": 2027,
     "title": "“That’s Not Quite What I Meant”: User-Agent Alignment through Externalized Value-Grounded Interpretations in Conversational Shopping",
