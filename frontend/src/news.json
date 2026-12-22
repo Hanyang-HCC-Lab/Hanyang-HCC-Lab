@@ -1,5 +1,10 @@
 [
   {
+    "index": 117,
+    "date": "Dec. 2026",
+    "content": "Professor Han will be co-organizing a workshop at CHI 2027: <a href='https://ambiguity-as-interface.github.io/' target='_blank' rel='noopener noreferrer'><i>\"Ambiguity as Interface: Deferring Commitment in Generative Authoring\"</i></a>."
+  },
+  {
     "index": 116,
     "date": "Dec. 2026",
     "content": "Our paper <i>“Investigating Theory-Guided Cognitive Space Inference from Academic Search Sessions Using Large Language Models”</i> has been accepted to WSDM 2027 (Short)."
@@ -7,7 +12,7 @@
   {
     "index": 115,
     "date": "Dec. 2026",
-    "content": "Our three papers <i>\"GalleryChat: Structured Context Accumulation for Designers' Shifting Vagueness\"</i>, <i>\"Shaping Deliberation, Owning the Decision: Examining Manipulation Risks in Multi-Turn Personal Guidance with LLMs\"</i>, and <i>\"‘That’s Not Quite What I Meant’: User-Agent Alignment through Externalized Value-Grounded Interpretations in Conversational Shopping\"</i> have been accepted to CHI 2027."
+    "content": "Our four papers <i>\"GalleryChat: Structured Context Accumulation for Designers' Shifting Vagueness\"</i>, <i>\"Shaping Deliberation, Owning the Decision: Examining Manipulation Risks in Multi-Turn Personal Guidance with LLMs\"</i>, <i>\"‘That’s Not Quite What I Meant’: User-Agent Alignment through Externalized Value-Grounded Interpretations in Conversational Shopping\"</i>, and <i>\"CHORAL: A Multi-Agent Scaffold for Longitudinal Prognostic Reasoning from Patient-Generated Health Data\"</i> have been accepted to CHI 2027."
   },
   {
     "index": 114,
