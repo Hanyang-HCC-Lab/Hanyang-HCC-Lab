@@ -9,6 +9,8 @@ import initialGallery from "../../frontend/src/gallery.json";
 import { publishingConfig, publishingConfigured } from "./publish-config";
 import { copy, diff, finalize, isContent, listOf, merge, nextIndex, revert } from "./draft";
 import { icons } from "./icons";
+import RichText from "./RichText.vue";
+import { paperSentence } from "./rich-text";
 
 const STORAGE_KEY = "hcc-lab-admin-draft-v3";
 const LEGACY_KEY = "hcc-lab-admin-draft-v2";
@@ -136,6 +138,12 @@ const changeCount = (key) => changes.value.filter((change) => change.section ===
 const validationErrors = computed(() => (dirty.value ? validate() : []));
 const isConflict = (change) => conflicts.value.some((entry) => entry.section === change.section && (entry.index === null || entry.index === change.index));
 const saveState = computed(() => (dirty.value ? `변경 ${changes.value.length}건 · 이 브라우저에 자동 저장됨` : "홈페이지와 동일"));
+const recentPapers = computed(() => ["international", "domestic"].map((key) => ({ label: sections[key], items: state.value[key].slice(0, 20) })));
+function writeFromPaper(event) {
+  const [key, index] = event.target.value.split(":");
+  const paper = state.value[["international", "domestic"][key]]?.[index];
+  if (paper) selected.value.content = paperSentence(paper);
+}
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 
 function saveDraft() {
@@ -461,7 +469,7 @@ function setEditorMode(mode) {
 
 function handleKeyboardShortcut(event) {
   const target = event.target;
-  const isTyping = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement;
+  const isTyping = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement || target.isContentEditable;
   if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLocaleLowerCase() === "p") {
     event.preventDefault();
     editorMode.value = editorMode.value === "edit" ? "preview" : "edit";
@@ -826,7 +834,13 @@ onBeforeUnmount(() => {
             <ul v-if="selectedErrors.length && changeKinds.get(`${section}:${selected.index}`) !== 'added'" class="field-errors"><li v-for="error in selectedErrors" :key="error.message">{{ error.message }}</li></ul>
 
             <div v-if="section === 'news'" class="fields">
-              <label class="field full"><span>내용</span><textarea v-model="selected.content" data-first-field rows="7" placeholder="예: Our paper has been accepted to CHI 2027."></textarea><small>기울임 &lt;i&gt;와 링크 &lt;a&gt; 태그를 쓸 수 있습니다. 미리보기에서 확인하세요.</small></label>
+              <div class="field full"><span>내용</span>
+                <RichText :key="`${selectedIndex}-${currentItems.length}`" v-model="selected.content" label="소식 내용" placeholder="예: Our paper has been accepted to CHI 2027." />
+                <small>보이는 그대로 홈페이지에 표시됩니다. 글자를 선택한 뒤 서식 버튼을 누르세요.</small>
+              </div>
+              <label v-if="!text(selected.content)" class="field full starter"><span>논문 소식인가요? <em>등록된 논문을 고르면 문장을 만들어 드립니다.</em></span>
+                <select @change="writeFromPaper"><option value="">논문 선택</option><optgroup v-for="(group, at) in recentPapers" :key="group.label" :label="group.label"><option v-for="(paper, index) in group.items" :key="index" :value="`${at}:${index}`">{{ paper.index }}. {{ paper.title }}</option></optgroup></select>
+              </label>
               <label class="field"><span>날짜</span><input v-model="selected.date" placeholder="Dec. 2026" /></label>
               <label class="field"><span>번호</span><input v-model.number="selected.index" type="number" /></label>
             </div>
