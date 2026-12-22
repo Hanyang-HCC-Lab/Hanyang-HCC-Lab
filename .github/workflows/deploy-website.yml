@@ -41,6 +41,19 @@ jobs:
         working-directory: frontend
         run: npm ci
 
+      - name: Restore optimized photos
+        uses: actions/cache@v6
+        with:
+          path: |
+            frontend/public/image/optimized
+            frontend/src/generated
+          key: optimized-images-${{ github.run_id }}
+          restore-keys: optimized-images-
+
+      - name: Optimize photos
+        working-directory: frontend
+        run: npm run images
+
       - name: Build public website
         working-directory: frontend
         run: npm run build
@@ -59,11 +72,17 @@ jobs:
 
       - name: Preview website upload
         if: inputs.mode == 'dry-run'
-        run: aws s3 sync frontend/dist s3://hcc.hanyang.ac.kr --dryrun --no-progress
+        run: |
+          aws s3 sync frontend/dist/assets s3://hcc.hanyang.ac.kr/assets --cache-control "public, max-age=31536000, immutable" --dryrun --no-progress
+          aws s3 sync frontend/dist/image/optimized s3://hcc.hanyang.ac.kr/image/optimized --size-only --cache-control "public, max-age=31536000, immutable" --dryrun --no-progress
+          aws s3 sync frontend/dist s3://hcc.hanyang.ac.kr --exclude "assets/*" --exclude "image/optimized/*" --dryrun --no-progress
 
       - name: Upload website build
         if: inputs.mode == 'deploy'
-        run: aws s3 sync frontend/dist s3://hcc.hanyang.ac.kr --no-progress
+        run: |
+          aws s3 sync frontend/dist/assets s3://hcc.hanyang.ac.kr/assets --cache-control "public, max-age=31536000, immutable" --no-progress
+          aws s3 sync frontend/dist/image/optimized s3://hcc.hanyang.ac.kr/image/optimized --size-only --cache-control "public, max-age=31536000, immutable" --no-progress
+          aws s3 sync frontend/dist s3://hcc.hanyang.ac.kr --exclude "assets/*" --exclude "image/optimized/*" --no-progress
 
       - name: Invalidate CloudFront cache
         if: inputs.mode == 'deploy'

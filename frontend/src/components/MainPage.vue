@@ -1,5 +1,6 @@
 <script>
 import news from "../news.json";
+import { optimizedImage } from "../utils/optimizedImage";
 
 export default {
   data() {
@@ -28,6 +29,7 @@ export default {
   },
 
   methods: {
+    optimizedImage,
     // ★ 변경: 기존 showMore() 대신 접기/펼치기 토글 메소드로 변경
     toggleOlderNews() {
       this.showAllNews = !this.showAllNews;
@@ -44,7 +46,8 @@ export default {
       <img
         class="mb-3 mt-3"
         style="width: 100%; height: auto"
-        src="https://hyhccl.s3.ap-northeast-2.amazonaws.com/image/HYU+FTC.webp"
+        fetchpriority="high"
+        :src="optimizedImage('https://hyhccl.s3.ap-northeast-2.amazonaws.com/image/HYU+FTC.webp')"
         alt="..."
       />
 

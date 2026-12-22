@@ -1,5 +1,6 @@
 <script>
 import members from "../members.json";
+import { optimizedImage } from "../utils/optimizedImage";
 
 export default {
   data() {
@@ -17,6 +18,7 @@ export default {
     },
   },
   methods: {
+    optimizedImage,
     initials(name) {
       return String(name || "")
         .split(/\s+/)
@@ -36,7 +38,7 @@ export default {
       <div class="row-cols-2 center-on-mobile"><span style="letter-spacing: normal"><span style="font-size: 1.5rem">{{ group.name }}</span></span></div>
       <div class="row row-cols-10">
         <div v-for="person in group.people" :key="person.index" class="col-12 col-md-3 col-sm-6 text-center">
-          <img v-if="person.image" class="rounded-circle mt-3 memberImage" fetchpriority="high" :src="person.image" :alt="person.name" />
+          <img v-if="person.image" class="rounded-circle mt-3 memberImage" loading="lazy" decoding="async" :src="optimizedImage(person.image)" :alt="person.name" />
           <div v-else class="rounded-circle mt-3 memberImage member-placeholder" role="img" :aria-label="`${person.name} profile photo pending`">{{ initials(person.name) }}</div>
           <div class="text-center mt-1">
             <p class="member_name" style="font-size: 1rem; margin: 0">{{ person.name }}</p>

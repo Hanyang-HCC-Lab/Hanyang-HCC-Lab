@@ -1,5 +1,6 @@
 <script>
 import gallery from "../gallery.json";
+import { optimizedImage } from "../utils/optimizedImage";
 
 export default {
   data() {
@@ -21,7 +22,7 @@ export default {
       return Math.min(current, images.length - 1);
     },
     activeImage(item) {
-      return this.itemImages(item)[this.activeImageIndex(item)] || "";
+      return optimizedImage(this.itemImages(item)[this.activeImageIndex(item)] || "");
     },
     stepImage(item, direction) {
       const images = this.itemImages(item);

@@ -20,8 +20,10 @@ successful content publish dispatches this same workflow automatically with
 
 ## What a real deployment does
 
-1. Runs `npm ci` and `npm run build` inside `frontend/`.
-2. Uploads changed build files to `s3://hcc.hanyang.ac.kr`.
+1. Runs `npm ci`, `npm run images` (display-sized photo copies, cached between
+   runs), and `npm run build` inside `frontend/`.
+2. Uploads build files to `s3://hcc.hanyang.ac.kr`. Files whose names change with
+   their content (`assets/`, `image/optimized/`) get a one-year browser cache.
 3. Creates a CloudFront invalidation for `/*`.
 
 The workflow intentionally does not delete S3 objects. This avoids accidental

@@ -14,9 +14,10 @@ npm run dev
 
 ```bash
 npm run build
+npm test
 ```
 
-관리자 앱은 `frontend/src/`의 JSON 5개를 초기 데이터로 읽고, 편집 내용을 브라우저 localStorage의 로컬 초안으로 보관합니다.
+관리자 앱은 `frontend/src/`의 JSON 5개를 초기 데이터로 읽고, 실제로 수정한 내용이 있을 때만 브라우저 localStorage에 초안을 보관합니다. 초안 비교·병합은 `src/draft.js`에 있고 `npm test`로 검증합니다.
 
 ## 현재 기능
 
@@ -25,7 +26,8 @@ npm run build
 - 멤버 사진·CV, 갤러리 이미지, 논문 PDF·Poster·Slides 직접 업로드
 - Cognito 로그인 후 JSON 5개를 GitHub에 한 번에 게시
 - 게시 성공 후 공개 홈페이지 배포 워크플로 자동 실행
-- 개별 JSON 내려받기와 브라우저 로컬 초안 복구
+- 변경 목록 검토, 항목별 되돌리기, 저장소 최신 내용과 자동 병합
+- 전체 초안 JSON 내려받기
 
 ## 빌드 설정
 
@@ -46,4 +48,4 @@ GitHub Actions의 **Deploy HCC Lab Admin Preview** 워크플로를 수동 실행
 3. `deploy`를 실행합니다.
 4. 워크플로는 `admin/dist`만 `s3://hcc.hanyang.ac.kr/admin`에 올리고 CloudFront의 `/admin/*`만 무효화합니다.
 
-관리자 URL은 공개되어 있지만 업로드와 게시 권한은 Cognito 로그인 및 서버의 허용 이메일 검사로 보호됩니다. 로컬 초안 자체는 게시가 아니며 **지금 게시**를 눌러야 공개 홈페이지에 반영됩니다.
+관리자 URL은 공개되어 있지만 업로드와 게시 권한은 Cognito 로그인 및 서버의 허용 이메일 검사로 보호됩니다. 로컬 초안 자체는 게시가 아니며 **게시**를 눌러야 공개 홈페이지에 반영됩니다.
