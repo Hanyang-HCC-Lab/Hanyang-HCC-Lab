@@ -180,6 +180,28 @@ fieldset.fields > legend { margin-bottom: 14px; }
 .field input:hover, .field textarea:hover, .field select:hover { border-color: var(--ink); }
 .field input:not([type="file"]):focus, .field textarea:focus, .field select:focus { border-color: var(--accent); outline: 1px solid var(--accent); outline-offset: 0; }
 ::placeholder { color: #767e89; opacity: 1; }
+.rich-text { border: 1px solid var(--field-line); border-radius: var(--radius); }
+.rich-text:hover { border-color: var(--ink); }
+.rich-text:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.rich-toolbar { border-bottom: 1px solid var(--line); display: flex; gap: 2px; padding: 4px; }
+.rich-toolbar button { align-items: center; border-radius: 5px; color: var(--text); display: inline-flex; font-size: 14px; gap: 7px; min-height: 40px; padding: 0 12px; transition: background-color 120ms; }
+.rich-toolbar button:hover { background: var(--hover); }
+.rich-toolbar button[aria-pressed="true"] { background: var(--accent-wash); color: var(--accent-strong); }
+.rich-toolbar i, .rich-toolbar b { color: var(--ink); font-size: 16px; }
+.rich-toolbar i { transform: skewX(-12deg); }
+.rich-toolbar b { font-weight: 800; }
+.rich-toolbar .icon { height: 18px; width: 18px; }
+.rich-toolbar .source-toggle { color: var(--muted); font-size: 13px; margin-left: auto; }
+.rich-editor, .public-preview { font-synthesis: weight style; }
+.rich-editor { cursor: text; font-size: 16px; line-height: 1.65; min-height: 132px; outline: 0; overflow-wrap: anywhere; padding: 14px 16px; white-space: pre-wrap; }
+.rich-editor:empty::before { color: #767e89; content: attr(data-placeholder); }
+.rich-editor a { color: var(--accent); text-underline-offset: 3px; }
+.field .rich-source { border: 0; border-radius: 0 0 7px 7px; font: 13px/1.6 ui-monospace, Menlo, monospace; min-height: 132px; outline: 0; padding: 14px 16px; }
+.field .rich-source:focus { outline: 0; }
+.link-form { background: var(--wash); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; }
+.field .link-form input { flex: 1 1 180px; min-height: 40px; width: auto; }
+.link-form p { color: var(--danger); flex-basis: 100%; font-size: 13px; }
+.starter em { display: block; font-size: 13px; }
 .asset-input { display: flex; gap: 8px; }
 .asset-input .button { min-height: 42px; }
 .checkbox { align-items: center; cursor: pointer; display: flex; gap: 10px; min-height: 40px; }
