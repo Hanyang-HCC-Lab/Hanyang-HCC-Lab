@@ -308,7 +308,7 @@ function moveToAlumni() {
   const at = selectedIndex.value;
   const [person] = people.splice(at, 1);
   const index = nextIndex(alumni);
-  alumni.unshift({ index, name: person.name, description: "", ...(text(person.link) && { link: person.link }) });
+  alumni.unshift({ index, name: person.name, ...(text(person.nameKo) && { nameKo: person.nameKo }), description: "", ...(text(person.link) && { link: person.link }) });
   chooseSection("alumni");
   selectItem(0);
   nextTick(() => document.querySelector("[data-alumni-description]")?.focus({ preventScroll: true }));

@@ -43,6 +43,14 @@ export default {
     changeTopic(targetTopic) {
       this.showTopic = targetTopic;
     },
+    topicsOf(paper) {
+      return paper.tags.map((tag) => TOPICS.find((topic) => topic.key === tag)).filter(Boolean);
+    },
+    // 논문 아래 태그를 누르면 그 주제만 보여주고, 선택된 Topic이 보이도록 맨 위로 이동
+    showTopicFromTop(topic) {
+      this.changeTopic(topic);
+      scrollTo({ top: 0, behavior: "instant" });
+    },
 
     // The admin editor initializes optional fields as empty objects.  Only
     // render a metadata row when its actual value has been filled in.
@@ -406,63 +414,18 @@ export default {
               >
             </span>
 
-            <div class="mt-2">
-              <span v-for="tag in paper.tags" :key="tag.id">
-                <label
-                  class="paper-tag"
-                  v-if="tag === 'hai'"
-                  style="background-color: rgba(176, 226, 246)"
-                  >Human-AI Interaction</label
-                >
-                <label
-                  class="paper-tag"
-                  v-if="tag === 'vr'"
-                  style="background-color: rgba(195, 195, 247)"
-                  >VR/AR/XR</label
-                >
-                <label
-                  class="paper-tag"
-                  v-if="tag === 'dm'"
-                  style="background-color: rgba(250, 210, 182)"
-                  >Data Mining</label
-                >
-                <label
-                  class="paper-tag"
-                  v-if="tag === 'cv'"
-                  style="background-color: rgba(238, 237, 164)"
-                  >Computer Vision</label
-                >
-                <label
-                  class="paper-tag"
-                  v-if="tag === 'fashion'"
-                  style="background-color: rgba(150, 245, 201)"
-                  >Fashion</label
-                >
-                <label
-                  class="paper-tag"
-                  v-if="tag === 'social'"
-                  style="background-color: rgba(247, 194, 230)"
-                  >Social Computing</label
-                >
-                <label
-                  class="paper-tag"
-                  v-if="tag === 'health'"
-                  style="background-color: rgba(217, 236, 179)"
-                  >Digital Health</label
-                >
-                <label
-                  class="paper-tag"
-                  v-if="tag === 'nlp'"
-                  style="background-color: rgba(180, 235, 40)"
-                  >Natural Language Processing</label
-                >
-                <label
-                  class="paper-tag"
-                  v-if="tag === 'safety'"
-                  style="background-color: rgba(255, 178, 190)"
-                  >AI Safety</label
-                >
-              </span>
+            <div class="paper-tags">
+              <button
+                v-for="topic in topicsOf(paper)"
+                :key="topic.key"
+                type="button"
+                class="paper-tag"
+                :style="{ backgroundColor: topic.color }"
+                :title="`Show ${topic.label} papers`"
+                @click="showTopicFromTop(topic.key)"
+              >
+                {{ topic.label }}
+              </button>
             </div>
 
             <br class="paper-gap" />
@@ -479,26 +442,9 @@ export default {
 @import url("https://fonts.googleapis.com/css2?family=Didact+Gothic&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;1,100&display=swap");
 
-.paper-tag {
-  /* font-family: "Didact Gothic", sans-serif; */
-  font-family: "Roboto:ital", sans-serif;
-  color: black;
-  display: inline-block;
-  font-weight: 700;
-  line-height: 1.5;
-  min-width: 1rem;
-
-  text-align: center;
-  text-decoration: none;
-  vertical-align: middle;
-
-  margin-right: 0.15rem !important;
-  margin-bottom: 0.15rem !important;
-  /* border: 1px solid transparent; */
-  padding: 0.35rem 0.35rem;
-  font-size: 0.75rem;
-  border-radius: 0.4rem;
-}
+.paper-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.paper-tag { border: 0; border-radius: 999px; color: #000; font-size: .8125rem; font-weight: 600; min-height: 28px; padding: 0 .7rem; }
+.paper-tag:focus-visible { outline: 2px solid #1d5392; outline-offset: 2px; }
 
 /* 제목 줄의 빈자리에 겹쳐 두어 아래 내용의 위치가 바뀌지 않음 */
 .title-row { position: relative; }
@@ -534,6 +480,7 @@ export default {
 .filter-options button:focus-visible { outline: 2px solid #1d5392; outline-offset: 2px; }
 @media (hover: hover) {
   .filter-options button[aria-pressed="false"]:hover { background: #f1f3f5; border-color: #000; }
+  .paper-tag:hover { box-shadow: 0 0 0 1.5px #000; }
 }
 
 .fade-enter-active {
@@ -554,7 +501,7 @@ export default {
   .paper-gap { display: none; }
   .paper .h5 { font-size: 1.0625rem; line-height: 1.4; }
   .paper .h6 { font-size: .9375rem; line-height: 1.5; }
-  .paper-tag { font-size: .7rem; padding: .2rem .4rem; }
+  .paper-tag { font-size: .75rem; padding: 0 .6rem; }
   /* 좁은 화면에서는 돋보기 버튼만 보이고, 누르거나 검색어가 있으면 제목 줄 전체로 넓어짐 */
   .paper-search { width: 40px; }
   .paper-search:focus-within, .paper-search.open { width: 100%; z-index: 2; }
