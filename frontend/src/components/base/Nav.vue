@@ -91,4 +91,9 @@ export default {
 .nav-link {
   color: white;
 }
+@media (max-width: 991.98px) {
+  .navbar-toggler { border-color: rgba(255, 255, 255, .5); color: #fff; min-height: 44px; }
+  .navbar-nav .nav-link { padding: .75rem 0; }
+  .navbar-nav .nav-link[aria-current="page"] { color: rgb(253, 193, 58); }
+}
 </style>

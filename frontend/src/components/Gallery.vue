@@ -2,15 +2,27 @@
 import gallery from "../gallery.json";
 import { optimizedImage } from "../utils/optimizedImage";
 
+// 휴대폰에서 한 번에 보여줄 이벤트 수 (PC는 항상 전체 표시)
+const MOBILE_STEP = 12;
+
 export default {
   data() {
     return {
       gallery,
       activeImageByItem: {},
       touchStartByItem: {},
+      mobileLimit: MOBILE_STEP,
     };
   },
+  computed: {
+    hiddenOnMobile() {
+      return Math.max(0, this.gallery.length - this.mobileLimit);
+    },
+  },
   methods: {
+    showMoreOnMobile() {
+      this.mobileLimit += MOBILE_STEP;
+    },
     itemImages(item) {
       const images = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
       return images.length ? images : item.image ? [item.image] : [];
@@ -47,7 +59,11 @@ export default {
 <template>
   <div class="container mt-5 text-center" style="width: 100%">
     <div class="row">
-      <div v-for="item in gallery" :key="item.index" class="col-md-4 text-center mb-3">
+      <div v-for="(item, position) in gallery"
+        :key="item.index"
+        class="col-md-4 text-center mb-3"
+        :class="{ 'mobile-hidden': position >= mobileLimit }"
+     >
         <div class="card img-wrapper">
           <div
             class="gallery-media"
@@ -83,6 +99,9 @@ export default {
         </div>
       </div>
     </div>
+    <button v-if="hiddenOnMobile" class="gallery-more" type="button" @click="showMoreOnMobile">
+      Show more ({{ hiddenOnMobile }})
+    </button>
   </div>
 </template>
 
@@ -126,6 +145,17 @@ export default {
   padding: .28rem .62rem;
   position: absolute;
   transform: translateX(-50%);
+}
+
+.gallery-more { display: none; }
+
+@media (max-width: 767.98px) {
+  .mobile-hidden { display: none; }
+  .img-wrapper { height: auto; max-height: none; width: 100%; }
+  .gallery-media { aspect-ratio: 4 / 3; flex: none; height: auto; }
+  .card-body { padding: .75rem; }
+  .gallery-more { background: #000; border: 0; border-radius: 8px; color: #fff; display: block; font-weight: 700; margin: .5rem 0 2.5rem; min-height: 48px; width: 100%; }
+  .gallery-more:active { background: #333; }
 }
 
 @media (hover: none) {
