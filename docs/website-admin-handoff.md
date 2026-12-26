@@ -39,6 +39,7 @@ Git으로 콘텐츠를 직접 수정하는 사람·코딩 에이전트는 이 �
 - 별도 관리자 앱: `admin/`
 - 인증·게시·업로드 서버: `publisher/`
 - 공개 사이트 주소: <https://hcc.hanyang.ac.kr>
+- 페이지별 주소: `/members`, `/publications`, `/courses`, `/gallery`. 목록은 `frontend/src/utils/pages.js`에 있습니다. 외부에 공유된 링크가 깨지지 않도록 주소는 바꾸지 않습니다. S3에 없는 경로에 `index.html`을 돌려주는 현재 CloudFront 설정에 의존합니다.
 - 관리자 주소: <https://hcc.hanyang.ac.kr/admin/index.html>
 - AWS 리전: `ap-northeast-2` (서울)
 - SAM/CloudFormation 스택: `hcc-lab-content-publisher`
