@@ -1,11 +1,5 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, toRaw, watch } from "vue";
-import { AuthenticationDetails, CognitoUser, CognitoUserPool } from "amazon-cognito-identity-js";
-import initialNews from "../../frontend/src/news.json";
-import initialInternational from "../../frontend/src/publications.json";
-import initialDomestic from "../../frontend/src/publications_domestic.json";
-import initialMembers from "../../frontend/src/members.json";
-import initialGallery from "../../frontend/src/gallery.json";
 import { publishingConfig, publishingConfigured } from "./publish-config";
 import { copy, diff, finalize, isContent, listOf, merge, nextIndex, revert } from "./draft";
 import { icons } from "./icons";
@@ -13,6 +7,7 @@ import RichText from "./RichText.vue";
 import { paperSentence } from "./rich-text";
 
 const STORAGE_KEY = "hcc-lab-admin-draft-v3";
+const CACHE_KEY = "hcc-lab-admin-cache";
 const LEGACY_KEY = "hcc-lab-admin-draft-v2";
 const tags = ["hai", "vr", "dm", "fashion", "social", "health", "cv", "nlp", "safety"];
 const tagLabels = {
@@ -46,13 +41,7 @@ const publicationLinkFields = [
   ["demo", "데모 링크"], ["media", "언론·미디어 링크"],
 ];
 const primaryLinks = ["paper", "DOI", "slide", "poster", "presentation"];
-const sourceState = () => ({
-  news: copy(initialNews),
-  international: copy(initialInternational),
-  domestic: copy(initialDomestic),
-  members: copy(initialMembers),
-  gallery: copy(initialGallery),
-});
+const emptyState = () => ({ news: [], international: [], domestic: [], members: { people: [], alumni: [] }, gallery: [] });
 function readStorage(key) {
   try {
     return JSON.parse(localStorage.getItem(key));
@@ -68,7 +57,7 @@ const hasStoredDraft = isContent(storedDraft?.base) && isContent(storedDraft?.st
 // Older browser drafts predate the members/gallery editor. Keep the user's
 // existing news/publication edits, but seed any newly introduced section from
 // the repository so its editor never opens empty.
-function stateFromDraft(draft, baseline = sourceState()) {
+function stateFromDraft(draft, baseline) {
   const next = copy(baseline);
   if (!draft || typeof draft !== "object" || Array.isArray(draft)) return next;
 
@@ -85,8 +74,13 @@ function stateFromDraft(draft, baseline = sourceState()) {
   return next;
 }
 
-const baselineState = ref(hasStoredDraft ? storedDraft.base : sourceState());
+// The last repository content seen here shows at once while the latest loads.
+const lastSeen = hasStoredDraft ? null : readStorage(CACHE_KEY);
+const baselineState = ref(hasStoredDraft ? storedDraft.base : isContent(lastSeen) ? lastSeen : emptyState());
 const state = ref(hasStoredDraft ? storedDraft.state : copy(baselineState.value));
+// On a first visit there is nothing to show until the repository answers.
+const loading = ref(!hasStoredDraft && !isContent(lastSeen));
+const loadFailed = ref(false);
 const legacyDraft = ref(null);
 const changes = ref([]);
 const conflicts = ref([]);
@@ -135,9 +129,11 @@ const dirty = computed(() => changes.value.length > 0);
 const matchingItemCount = computed(() => currentItems.value.filter(matchesQuery).length);
 const changeKinds = computed(() => new Map(changes.value.map((change) => [`${change.section}:${change.index}`, change.kind])));
 const changeCount = (key) => changes.value.filter((change) => change.section === key).length;
-const validationErrors = computed(() => (dirty.value ? validate() : []));
+// Reads `changes` itself, not `dirty`: it must run again after every save, and
+// must not run on every keystroke.
+const validationErrors = computed(() => (changes.value.length ? validate(toRaw(state.value)) : []));
 const isConflict = (change) => conflicts.value.some((entry) => entry.section === change.section && (entry.index === null || entry.index === change.index));
-const saveState = computed(() => (dirty.value ? `변경 ${changes.value.length}건 · 이 브라우저에 자동 저장됨` : "홈페이지와 동일"));
+const saveState = computed(() => (loading.value ? "최신 내용을 불러오는 중…" : dirty.value ? `변경 ${changes.value.length}건 · 이 브라우저에 자동 저장됨` : "홈페이지와 동일"));
 const recentPapers = computed(() => ["international", "domestic"].map((key) => ({ label: sections[key], items: state.value[key].slice(0, 20) })));
 function writeFromPaper(event) {
   const [key, index] = event.target.value.split(":");
@@ -146,7 +142,10 @@ function writeFromPaper(event) {
 }
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 
+let saveTimer;
 function saveDraft() {
+  clearTimeout(saveTimer);
+  saveTimer = undefined;
   changes.value = diff(toRaw(baselineState.value), toRaw(state.value));
   if (!changes.value.length) {
     conflicts.value = [];
@@ -159,7 +158,13 @@ function saveDraft() {
     notify("이 브라우저에 초안을 저장하지 못했습니다. 게시하거나 JSON을 내려받아 보관하세요.", { tone: "error" });
   }
 }
-watch([state, baselineState], saveDraft, { deep: true, immediate: true });
+// Comparing and storing everything is the slowest part of typing, so wait for a pause.
+watch([state, baselineState], () => {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveDraft, 150);
+}, { deep: true });
+const savePending = () => { if (saveTimer) saveDraft(); };
+saveDraft();
 
 let toastTimer;
 function notify(message, { tone = "info", action, run, sticky = false } = {}) {
@@ -395,10 +400,10 @@ function isWebAddress(value) {
   }
 }
 
-function validate() {
+function validate(content) {
   const errors = [];
   contentSections.forEach(([key, title]) => {
-    const list = listOf(state.value, key);
+    const list = listOf(content, key);
     const numbers = new Set();
     list.forEach((item, position) => {
       const add = (message) => errors.push({ section: key, position, title, label: labelFor(item, key), message });
@@ -485,55 +490,34 @@ function handleKeyboardShortcut(event) {
   }
 }
 
-function getCognitoPool() {
-  if (!publishingConfigured) throw new Error("게시 서비스 설정이 아직 완료되지 않았습니다.");
-  return new CognitoUserPool({ UserPoolId: publishingConfig.userPoolId, ClientId: publishingConfig.clientId });
+const cognito = () => import("./cognito");
+
+async function restoreSession() {
+  // Skip the download when nobody has signed in on this browser.
+  if (!publishingConfigured || !localStorage.getItem(`CognitoIdentityServiceProvider.${publishingConfig.clientId}.LastAuthUser`)) return;
+  isAuthenticated.value = await getIdToken().then(Boolean, () => false);
 }
 
-function restoreSession() {
-  if (!publishingConfigured) return;
-  const user = getCognitoPool().getCurrentUser();
-  if (!user) return;
-  user.getSession((error, session) => {
-    isAuthenticated.value = !error && Boolean(session?.isValid());
-  });
-}
-
-function signOut() {
-  getCognitoPool().getCurrentUser()?.signOut();
+async function signOut() {
+  (await cognito()).signOut();
   isAuthenticated.value = false;
 }
 
-function signIn() {
+async function signIn() {
   loginMessage.value = "";
   signingIn.value = true;
   try {
-    const user = new CognitoUser({ Username: loginEmail.value.trim(), Pool: getCognitoPool() });
-    user.authenticateUser(new AuthenticationDetails({ Username: loginEmail.value.trim(), Password: loginPassword.value }), {
-      onSuccess: () => {
-        isAuthenticated.value = true;
-        loginPassword.value = "";
-        signingIn.value = false;
-      },
-      onFailure: (error) => { signingIn.value = false; loginMessage.value = error.message || "로그인에 실패했습니다."; },
-      newPasswordRequired: () => { signingIn.value = false; loginMessage.value = "임시 비밀번호입니다. AWS 콘솔에서 영구 비밀번호를 설정한 뒤 다시 로그인하세요."; },
-    });
+    await (await cognito()).signIn(loginEmail.value.trim(), loginPassword.value);
+    isAuthenticated.value = true;
+    loginPassword.value = "";
   } catch (error) {
-    signingIn.value = false;
     loginMessage.value = error instanceof Error ? error.message : "로그인 설정을 확인하세요.";
+  } finally {
+    signingIn.value = false;
   }
 }
 
-function getIdToken() {
-  return new Promise((resolve, reject) => {
-    const user = getCognitoPool().getCurrentUser();
-    if (!user) return reject(new Error("검토 및 게시 메뉴에서 먼저 로그인하세요."));
-    user.getSession((error, session) => {
-      if (error || !session?.isValid()) return reject(new Error("로그인 세션이 만료되었습니다. 다시 로그인하세요."));
-      resolve(session.getIdToken().getJwtToken());
-    });
-  });
-}
+const getIdToken = async () => (await cognito()).getIdToken();
 
 async function uploadFile(file, kind, year) {
   const token = await getIdToken();
@@ -638,7 +622,7 @@ function applyRepository(latest) {
   if (!diff(base, latest).length) return false;
   const current = selected.value?.index;
   const result = merge(base, toRaw(state.value), latest);
-  baselineState.value = latest;
+  baselineState.value = copy(latest);
   state.value = result.state;
   conflicts.value = result.conflicts;
   const at = currentItems.value.findIndex((item) => item.index === current);
@@ -648,6 +632,7 @@ function applyRepository(latest) {
 }
 
 async function publishDraft() {
+  savePending();
   publishing.value = true;
   loginMessage.value = "";
   published.value = null;
@@ -680,10 +665,20 @@ async function publishDraft() {
 async function loadRepositoryData() {
   try {
     const latest = await fetchRepository();
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(latest));
+    } catch { /* only makes the next visit slower */ }
     if (applyRepository(latest) && hasStoredDraft) notify("홈페이지의 최신 내용을 불러와 작성 중인 초안과 합쳤습니다.");
   } catch {
-    notify("최신 홈페이지 데이터를 확인하지 못했습니다. 게시할 때 다시 확인합니다.", { tone: "error" });
+    try {
+      if (loading.value) applyRepository((await import("./bundled-content")).default);
+      notify("최신 홈페이지 데이터를 확인하지 못했습니다. 게시할 때 다시 확인합니다.", { tone: "error" });
+    } catch {
+      loadFailed.value = true;
+      return;
+    }
   }
+  loading.value = false;
   // Earlier versions saved a full copy on every visit, edited or not.
   const legacy = readStorage(LEGACY_KEY);
   if (!legacy) return;
@@ -697,11 +692,13 @@ onMounted(() => {
   loadRepositoryData();
   window.addEventListener("keydown", handleKeyboardShortcut);
   window.addEventListener("hashchange", handleHash);
+  window.addEventListener("pagehide", savePending);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", handleKeyboardShortcut);
   window.removeEventListener("hashchange", handleHash);
+  window.removeEventListener("pagehide", savePending);
 });
 </script>
 
@@ -734,7 +731,11 @@ onBeforeUnmount(() => {
         <div class="banner-actions"><button class="button" type="button" @click="openLegacyDraft">초안 열어보기</button><button class="button quiet" type="button" @click="dismissLegacyDraft">초안 버리기</button></div>
       </div>
 
-      <div v-if="section === 'overview'" class="page">
+      <div v-if="loading" class="page">
+        <p v-if="loadFailed" class="empty" role="alert">홈페이지 내용을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침하세요.</p>
+      </div>
+
+      <div v-else-if="section === 'overview'" class="page">
         <section class="overview-status">
           <h2>{{ dirty ? `게시하지 않은 변경이 ${changes.length}건 있습니다.` : "모든 내용이 홈페이지와 같습니다." }}</h2>
           <p>{{ dirty ? "변경 내용을 검토하고 게시하면 홈페이지에 반영됩니다." : "수정할 항목을 고르세요. 게시하기 전에는 홈페이지가 바뀌지 않습니다." }}</p>

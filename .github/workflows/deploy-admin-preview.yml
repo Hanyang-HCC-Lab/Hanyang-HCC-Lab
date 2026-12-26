@@ -60,11 +60,15 @@ jobs:
 
       - name: Preview admin upload
         if: inputs.mode == 'dry-run'
-        run: aws s3 sync admin/dist s3://hcc.hanyang.ac.kr/admin --dryrun --no-progress
+        run: |
+          aws s3 sync admin/dist/assets s3://hcc.hanyang.ac.kr/admin/assets --cache-control "public, max-age=31536000, immutable" --dryrun --no-progress
+          aws s3 sync admin/dist s3://hcc.hanyang.ac.kr/admin --exclude "assets/*" --dryrun --no-progress
 
       - name: Upload admin preview
         if: inputs.mode == 'deploy'
-        run: aws s3 sync admin/dist s3://hcc.hanyang.ac.kr/admin --no-progress
+        run: |
+          aws s3 sync admin/dist/assets s3://hcc.hanyang.ac.kr/admin/assets --cache-control "public, max-age=31536000, immutable" --no-progress
+          aws s3 sync admin/dist s3://hcc.hanyang.ac.kr/admin --exclude "assets/*" --no-progress
 
       - name: Invalidate admin cache
         if: inputs.mode == 'deploy'
