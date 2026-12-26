@@ -302,6 +302,30 @@ function deleteItem() {
   });
 }
 
+// Separate from deleting: only this button adds someone to the public alumni list.
+function moveToAlumni() {
+  const { people, alumni } = state.value.members;
+  const at = selectedIndex.value;
+  const [person] = people.splice(at, 1);
+  const index = nextIndex(alumni);
+  alumni.unshift({ index, name: person.name, description: "", ...(text(person.link) && { link: person.link }) });
+  chooseSection("alumni");
+  selectItem(0);
+  nextTick(() => document.querySelector("[data-alumni-description]")?.focus({ preventScroll: true }));
+  notify(`${text(person.name) || "멤버"}님을 Alumni로 옮겼습니다. 학위와 현재 소속을 적어 주세요.`, {
+    action: "실행 취소",
+    run: () => {
+      const list = state.value.members.alumni;
+      const moved = list.findIndex((item) => item.index === index);
+      if (moved !== -1) list.splice(moved, 1);
+      state.value.members.people.splice(at, 0, person);
+      chooseSection("members");
+      selectItem(at);
+      revealSelected();
+    },
+  });
+}
+
 function toggleTag(tag) {
   const paperTags = selected.value.tags || (selected.value.tags = []);
   const index = paperTags.indexOf(tag);
@@ -419,6 +443,7 @@ function validate(content) {
         if (!text(item.group) || !text(item.name) || !text(item.nameKo)) add("구분, 영문 이름, 한글 이름을 입력하세요.");
       } else if (key === "alumni") {
         if (!text(item.name)) add("이름을 입력하세요.");
+        if (!text(item.description)) add("학위와 현재 소속을 입력하세요.");
       } else if (key === "gallery") {
         const images = galleryImages(item);
         if (!text(item.caption)) add("설명을 입력하세요.");
@@ -828,7 +853,10 @@ onBeforeUnmount(() => {
               <button type="button" :aria-pressed="previewViewport === 'desktop'" @click="previewViewport = 'desktop'">데스크톱</button>
               <button type="button" :aria-pressed="previewViewport === 'mobile'" @click="previewViewport = 'mobile'">모바일</button>
             </div>
-            <button class="button quiet danger delete" type="button" @click="deleteItem"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" v-html="icons.trash"></svg>삭제</button>
+            <div class="item-actions">
+              <button v-if="section === 'members'" class="button" type="button" @click="moveToAlumni"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" v-html="icons.alumni"></svg>Alumni로 이동</button>
+              <button class="button quiet danger delete" type="button" @click="deleteItem"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" v-html="icons.trash"></svg>{{ itemNouns[section] }} 삭제</button>
+            </div>
           </div>
 
           <form v-if="editorMode === 'edit'" class="edit-panel" @submit.prevent>
@@ -863,7 +891,7 @@ onBeforeUnmount(() => {
 
             <div v-else-if="section === 'alumni'" class="fields">
               <label class="field full"><span>이름</span><input v-model="selected.name" data-first-field /></label>
-              <label class="field full"><span>학위와 현재 소속</span><input v-model="selected.description" placeholder="MS 2026 (Currently @ …)" /></label>
+              <label class="field full"><span>학위와 현재 소속</span><input v-model="selected.description" data-alumni-description placeholder="MS 2026 (Currently @ …)" /></label>
               <label class="field full"><span>링크 <em>선택</em></span><input v-model="selected.link" type="url" placeholder="https://…" /></label>
               <label class="field"><span>번호</span><input v-model.number="selected.index" type="number" /></label>
             </div>
