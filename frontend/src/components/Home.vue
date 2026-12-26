@@ -31,8 +31,9 @@
 .fade-enter-active {
   transition: opacity 0.8s ease;
 }
+/* 이전 page가 남아 있으면 새 page가 그 아래에서 시작하므로 바로 숨김 */
 .fade-leave-active {
-  transition: opacity 0.3s ease;
+  display: none;
 }
 .fade-enter-from,
 .fade-leave-to {
@@ -80,8 +81,10 @@ export default {
         this.animate = true;
         this.page = value;
         document.title = titleOf(value);
+        scrollTo({ top: 0, behavior: "instant" }); // 새 page는 바로 맨 위에서 시작
+      } else {
+        this.scrollingTop(); // 보고 있는 page의 메뉴를 다시 누르면 위로 이동
       }
-      this.scrollingTop(); //Page 이동시 top scrolling
     },
     scrollingTop() {
       scrollTo({ top: 0, behavior: "smooth" });
