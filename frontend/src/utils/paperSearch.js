@@ -1,10 +1,27 @@
+import members from "../members.json";
+import { ALUMNI_KOREAN_NAMES } from "./alumniNames";
 import { TOPICS } from "./topics";
 
 // Every word must match somewhere in the title, authors, venue, date, year, or
 // topic tags (so "VR 2024" also finds titles that say "Virtual Reality").
 const labels = Object.fromEntries(TOPICS.map((topic) => [topic.key, topic.label]));
+
+// International papers list authors in English and domestic ones in Korean, so
+// add the other spelling of lab members' names to find both with either one.
+const plain = (name) => name.replace(/\([^)]*\)|[*†.]/g, "").replace(/[\s-]+/g, " ").trim().toLowerCase();
+const otherSpelling = new Map();
+for (const [name, nameKo] of [
+  ...[...members.people, ...members.alumni].map((person) => [person.name, person.nameKo]),
+  ...Object.entries(ALUMNI_KOREAN_NAMES),
+]) {
+  if (!name || !nameKo) continue;
+  otherSpelling.set(plain(name), nameKo);
+  otherSpelling.set(plain(nameKo), name);
+}
+const otherNames = (author = "") => author.split(/,|\band\b|&/).map((name) => otherSpelling.get(plain(name)));
+
 const textOf = (paper) =>
-  [paper.title, paper.author, paper.venue, paper.date, paper.year, ...paper.tags.map((tag) => labels[tag])].filter(Boolean).join(" ").normalize("NFC").toLowerCase();
+  [paper.title, paper.author, ...otherNames(paper.author), paper.venue, paper.date, paper.year, ...paper.tags.map((tag) => labels[tag])].filter(Boolean).join(" ").normalize("NFC").toLowerCase();
 
 const cache = new WeakMap();
 function searchable(paper) {
