@@ -1,8 +1,15 @@
 <script>
 import publicationInternational from "../publications.json";
 import publicationDomestic from "../publications_domestic.json";
+import { matchesTerms, searchTerms } from "../utils/paperSearch";
+import { TOPICS } from "../utils/topics";
 
 // https://s3.ap-northeast-2.amazonaws.com/hcc.hanyang.ac.kr/contents/publications.json
+
+// 논문이 많은 주제부터 표시 (국제+국내 합산이라 Type을 바꿔도 순서가 유지됨)
+const papers = [...publicationInternational, ...publicationDomestic];
+const paperCount = (key) => papers.filter((paper) => paper.tags.includes(key)).length;
+const topics = [...TOPICS].sort((a, b) => paperCount(b.key) - paperCount(a.key));
 
 export default {
   data() {
@@ -10,30 +17,27 @@ export default {
       publications: publicationInternational,
       pubInternational: publicationInternational,
       pubDomestic: publicationDomestic,
+      topics,
+      query: "",
       showTopic: "all",
       international: true,
     };
   },
 
   methods: {
-    // v-for문 안에서의 year 값에 따라서 publications data의 값을 가져오기 위해
-    // (Filtering) 해당 methods 정의하여 사용
-    // filterByYear(arr, year) {
-    //   return arr.filter(function (data) {
-    //     return data.year === year;
-    //   });
-    // },
+    // 연도별 논문 목록. 선택한 주제에 맞는 논문이 없는 연도는 제외
+    byYear(papers) {
+      const shown = papers.filter((paper) => this.showTopic === "all" || paper.tags.includes(this.showTopic));
+      return [...new Set(shown.map((paper) => paper.year))].map((year) => ({
+        year,
+        papers: shown.filter((paper) => paper.year === year),
+      }));
+    },
 
-    filterByYear(arr, year, topic) {
-      return arr.filter(function (data) {
-        if (topic === "all") {
-          // showTopic state가 'all'인 경우 (showTopic state default)
-          return data.year === year; // year로만 분리
-        } else {
-          // showTopic state가 특정 topic으로 지정된 경우
-          return data.year === year && data.tags.includes(topic); // year + 현재 state의 topic만 가져오기
-        }
-      });
+    clearSearch() {
+      this.query = "";
+      this.showTopic = "all";
+      this.$refs.search.focus();
     },
 
     changeTopic(targetTopic) {
@@ -86,11 +90,26 @@ export default {
   },
 
   computed: {
+    terms() {
+      return searchTerms(this.query);
+    },
     years() {
-      // publications가 포함하고 있는 총 연도를 모두 획득
-      const year_arr = this.publications.map((data) => data.year);
-      // Set으로 중복 제거
-      return [...new Set(year_arr)];
+      return this.byYear(this.publications.filter((paper) => matchesTerms(paper, this.terms)));
+    },
+    typeName() {
+      return this.international ? "International" : "Domestic";
+    },
+    // 선택하지 않은 Type에도 검색 결과가 있으면 그 이름 (없으면 빈 문자열)
+    otherType() {
+      if (!this.terms.length) return "";
+      const papers = this.international ? this.pubDomestic : this.pubInternational;
+      if (!this.byYear(papers.filter((paper) => matchesTerms(paper, this.terms))).length) return "";
+      return this.international ? "Domestic" : "International";
+    },
+    searchStatus() {
+      if (!this.terms.length) return "";
+      const count = this.years.reduce((sum, { papers }) => sum + papers.length, 0);
+      return `${count} ${count === 1 ? "paper" : "papers"} found in ${this.typeName}`;
     },
   },
 };
@@ -99,6 +118,7 @@ export default {
 <template>
   <div class="container mt-4 publications" style="width: 75%">
     <!-- Start Topic Filter -->
+    <div class="title-row">
     <div
         class="mb-3"
         style="
@@ -131,155 +151,67 @@ export default {
               </a>
       </span>
       </div>
-    <div class="mb-3" style="width: 100%">
-      <div
-        class=""
-        style="
-          font-size: 1.5rem;
-          font-family: 'Noto Sans KR', sans-serif;
-          font-weight: 700;
-        "
-      >
-        TOPIC
-      </div>
-      <div>
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: showTopic === 'all' }"
-          style="background-color: rgba(89, 155, 210)"
-          v-on:click="changeTopic('all')"
+    <div class="paper-search" :class="{ open: query }" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4" /></svg>
+      <!-- v-model은 한글 조합 중에 갱신되지 않아 input 이벤트를 직접 사용 -->
+      <input
+        ref="search"
+        :value="query"
+        type="search"
+        enterkeyhint="search"
+        autocomplete="off"
+        placeholder="Title, author, venue"
+        aria-label="Search publications by title, author, or venue"
+        @input="query = $event.target.value"
+        @keydown.enter="$event.target.blur()"
+      />
+      <span class="visually-hidden" role="status">{{ searchStatus }}</span>
+    </div>
+    </div>
+    <div class="filter" role="group" aria-labelledby="filter-topic">
+      <h2 id="filter-topic">Topic</h2>
+      <div class="filter-options">
+        <button type="button" :aria-pressed="showTopic === 'all'" @click="changeTopic('all')">All</button>
+        <button
+          v-for="topic in topics"
+          :key="topic.key"
+          type="button"
+          :aria-pressed="showTopic === topic.key"
+          @click="changeTopic(topic.key)"
         >
-          Show All
-        </label>
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: showTopic === 'hai' }"
-          style="background-color: rgba(176, 226, 246)"
-          v-on:click="changeTopic('hai')"
-        >
-          Human-AI Interaction
-        </label>
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: showTopic === 'vr' }"
-          style="background-color: rgba(195, 195, 247)"
-          v-on:click="changeTopic('vr')"
-          >VR/AR/XR</label
-        >
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: showTopic === 'dm' }"
-          style="background-color: rgba(250, 210, 182)"
-          v-on:click="changeTopic('dm')"
-          >Data Mining</label
-        >
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: showTopic === 'fashion' }"
-          style="background-color: rgba(150, 245, 201)"
-          v-on:click="changeTopic('fashion')"
-          >Fashion</label
-        >
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: showTopic === 'social' }"
-          style="background-color: rgba(247, 194, 230)"
-          v-on:click="changeTopic('social')"
-          >Social Computing</label
-        >
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: showTopic === 'health' }"
-          style="background-color: rgba(217, 236, 179)"
-          v-on:click="changeTopic('health')"
-          >Digital Health</label
-        >
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: showTopic === 'cv' }"
-          style="background-color: rgba(238, 237, 164)"
-          v-on:click="changeTopic('cv')"
-          >Computer Vision</label
-        >
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: showTopic === 'nlp' }"
-          style="background-color: rgba(180, 235, 40)"
-          v-on:click="changeTopic('nlp')"
-          >Natural Language Processing</label
-        >
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: showTopic === 'safety' }"
-          style="background-color: rgba(255, 178, 190)"
-          v-on:click="changeTopic('safety')"
-          >AI Safety</label
-        >
+          <i :style="{ backgroundColor: topic.color }" aria-hidden="true"></i>{{ topic.label }}
+        </button>
       </div>
     </div>
     <!-- Pub Type (Domestic/International) -->
-    <div class="mb-5" style="display: inline-block">
-      <div
-        class=""
-        style="
-          font-size: 1.5rem;
-          font-family: 'Noto Sans KR', sans-serif;
-          font-weight: 700;
-          <!-- float: right; -->
-          margin-right: 1rem;
-        "
-      >
-        TYPE
-      </div>
-      <div>
-        <!-- <label
-          class="paper-tag paper-tag-button clicked_button_border"
-          style="float: right; background-color: rgba(150, 200, 150)"
-          v-on:click="changeType()"
-        >
-          <span v-show="international" style="font-weight: bold"
-            >International</span
-          >
-          <span v-show="!international" style="font-weight: bold"
-            >Domestic</span
-          >
-        </label> -->
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: international === false }"
-          style="float: right; background-color: rgba(150, 200, 150)"
-          v-on:click="changeTypeToTaget('domestic')"
-        >
-          <span style="font-weight: bold">Domestic</span>
-        </label>
-        <label
-          class="paper-tag paper-tag-button"
-          :class="{ clicked_button_border: international === true }"
-          style="float: right; background-color: rgba(150, 200, 150)"
-          v-on:click="changeTypeToTaget('international')"
-        >
-          <span style="font-weight: bold">International</span>
-        </label>
+    <div class="filter filter-type" role="group" aria-labelledby="filter-type">
+      <h2 id="filter-type">Type</h2>
+      <div class="filter-options">
+        <button type="button" :aria-pressed="international" @click="changeTypeToTaget('international')">International</button>
+        <button type="button" :aria-pressed="!international" @click="changeTypeToTaget('domestic')">Domestic</button>
       </div>
     </div>
 
     <!-- End Topic Filter -->
-    <div class="mb-4" v-for="year in years" :key="year">
-      <!-- filterByYear 함수가 return하는 array의 길이를 이용하여, 년도 별로 논문 수가 0인 경우 Year 표출 X -->
+    <p v-if="terms.length && !years.length" class="no-papers">No papers found in {{ typeName }}.</p>
+    <p v-if="otherType || (terms.length && !years.length)" class="search-next">
+      <button v-if="otherType" type="button" @click="changeTypeToTaget(otherType.toLowerCase())">{{ years.length ? "Also found in" : "See results in" }} {{ otherType }} <span aria-hidden="true">→</span></button>
+      <button v-else type="button" @click="clearSearch">Clear search</button>
+    </p>
+    <div class="mb-4" v-for="{ year, papers } in years" :key="year">
       <span
         style="
           font-size: 2rem;
           font-family: 'Noto Sans KR', sans-serif;
           font-weight: 700;
         "
-        v-if="filterByYear(publications, year, showTopic).length"
         >{{ year }}</span
       >
       <!-- Start Publications Form -->
       <div class="mb-4">
-        <transition-group name="fade">
+        <transition-group name="fade" :css="!terms.length">
           <div
-            v-for="paper in filterByYear(publications, year, showTopic)"
+            v-for="paper in papers"
             :key="paper.index"
             class="item-content mt-1 mb-2 paper"
           >
@@ -568,13 +500,40 @@ export default {
   border-radius: 0.4rem;
 }
 
-.paper-tag-button {
-  font-size: 0.9rem !important;
-  margin-right: 0.5rem !important;
+/* 제목 줄의 빈자리에 겹쳐 두어 아래 내용의 위치가 바뀌지 않음 */
+.title-row { position: relative; }
+.paper-search { height: 40px; position: absolute; right: 0; top: 2px; width: min(17rem, calc(100% - 20rem)); }
+.paper-search svg { fill: none; height: 1.125rem; left: .85rem; pointer-events: none; position: absolute; stroke: #495057; stroke-linecap: round; stroke-width: 2; top: 50%; transform: translateY(-50%); width: 1.125rem; z-index: 1; }
+.paper-search input { background: #fff; border: 1.5px solid #868e96; border-radius: 999px; color: #000; font-size: 1rem; height: 100%; padding: 0 .85rem 0 2.4rem; width: 100%; }
+.paper-search input::placeholder { color: #5a6068; opacity: 1; }
+.paper-search input:focus { border-color: #000; box-shadow: 0 0 0 1px #000; outline: 0; }
+.no-papers { font-size: 1.125rem; margin-bottom: .75rem; }
+.search-next { margin-bottom: 2rem; }
+.search-next button { background: none; border: 0; color: #1d5392; font-weight: 600; min-height: 44px; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.filter { margin-bottom: 1rem; }
+.filter-type { margin-bottom: 3rem; }
+.filter-type:has(+ p) { margin-bottom: 1rem; }
+.filter h2 { color: #000; font-size: 1.125rem; font-weight: 700; margin-bottom: .5rem; }
+.filter-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filter-options button {
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid #868e96;
+  border-radius: 999px;
+  color: #000;
+  display: inline-flex;
+  font-size: 1rem;
+  font-weight: 600;
+  gap: .45rem;
+  min-height: 40px;
+  padding: 0 .9rem;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
-
-.paper-tag-button:hover {
-  filter: saturate(400%);
+.filter-options i { border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3); height: .8rem; width: .8rem; }
+.filter-options button[aria-pressed="true"] { background: #000; border-color: #000; color: #fff; }
+.filter-options button:focus-visible { outline: 2px solid #1d5392; outline-offset: 2px; }
+@media (hover: hover) {
+  .filter-options button[aria-pressed="false"]:hover { background: #f1f3f5; border-color: #000; }
 }
 
 .fade-enter-active {
@@ -588,9 +547,6 @@ export default {
   opacity: 0;
 }
 
-.clicked_button_border {
-  border: 1.75px solid rgba(1, 1, 1);
-}
 
 @media (max-width: 767.98px) {
   .publications { width: 100% !important; }
@@ -599,10 +555,16 @@ export default {
   .paper .h5 { font-size: 1.0625rem; line-height: 1.4; }
   .paper .h6 { font-size: .9375rem; line-height: 1.5; }
   .paper-tag { font-size: .7rem; padding: .2rem .4rem; }
-  .paper-tag-button { font-size: .8125rem !important; margin: 0 .375rem .375rem 0 !important; padding: .6rem .65rem; }
+  /* 좁은 화면에서는 돋보기 버튼만 보이고, 누르거나 검색어가 있으면 제목 줄 전체로 넓어짐 */
+  .paper-search { width: 40px; }
+  .paper-search:focus-within, .paper-search.open { width: 100%; z-index: 2; }
+  .paper-search svg { left: 11px; }
+  .paper-search:not(:focus-within, .open) input { cursor: pointer; padding: 0; }
+  .paper-search:not(:focus-within, .open) input::placeholder { color: transparent; }
+  .filter-options button { font-size: .9375rem; padding: 0 .75rem; }
+}
+@media (max-width: 374.98px) {
+  .title-row > :first-child { font-size: 1.5rem !important; }
 }
 
-@media (hover: none) {
-  .paper-tag-button:hover { filter: none; }
-}
 </style>
