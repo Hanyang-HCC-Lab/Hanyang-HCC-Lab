@@ -163,7 +163,8 @@ fieldset { border: 0; margin: 0; min-width: 0; padding: 0; }
 
 .inspector { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow-y: auto; }
 .inspector-toolbar { align-items: center; background: var(--paper); display: flex; flex: none; gap: 10px; padding: 12px 32px; position: sticky; top: 0; z-index: 2; }
-.inspector-toolbar .delete { margin-left: auto; padding: 0 12px 0 9px; }
+.item-actions { display: flex; gap: 8px; margin-left: auto; }
+.item-actions .button { padding: 0 12px 0 9px; white-space: nowrap; }
 .back { display: none; }
 .edit-panel { max-width: 784px; padding: 12px 32px 80px; width: 100%; }
 .edit-panel > fieldset + fieldset { margin-top: 40px; }
@@ -339,7 +340,7 @@ fieldset.fields > legend { margin-bottom: 14px; }
   .field input:not([type="file"]), .field textarea, .field select, .search input { font-size: 16px; }
   .save-state { font-size: 0; gap: 0; }
   .inspector-toolbar .segmented button { padding: 0 11px; }
-  .inspector-toolbar .delete { font-size: 0; gap: 0; padding: 0; width: 40px; }
+  .inspector-toolbar { flex-wrap: wrap; }
   .asset-input { flex-direction: column; }
   .asset-input .button { align-self: start; }
   .overview-list a { grid-template-columns: 20px minmax(0, 1fr) auto 36px; }
