@@ -97,7 +97,7 @@ export default {
 </script>
 
 <template>
-  <div class="container mt-4" style="width: 75%">
+  <div class="container mt-4 publications" style="width: 75%">
     <!-- Start Topic Filter -->
     <div
         class="mb-3"
@@ -281,7 +281,7 @@ export default {
           <div
             v-for="paper in filterByYear(publications, year, showTopic)"
             :key="paper.index"
-            class="item-content mt-1 mb-2"
+            class="item-content mt-1 mb-2 paper"
           >
             <span class="h5">[{{ paper.index }}]&nbsp;</span>
 
@@ -533,8 +533,8 @@ export default {
               </span>
             </div>
 
-            <br />
-            <br />
+            <br class="paper-gap" />
+            <br class="paper-gap" />
           </div>
         </transition-group>
       </div>
@@ -590,5 +590,19 @@ export default {
 
 .clicked_button_border {
   border: 1.75px solid rgba(1, 1, 1);
+}
+
+@media (max-width: 767.98px) {
+  .publications { width: 100% !important; }
+  .paper { margin-bottom: 1.75rem !important; }
+  .paper-gap { display: none; }
+  .paper .h5 { font-size: 1.0625rem; line-height: 1.4; }
+  .paper .h6 { font-size: .9375rem; line-height: 1.5; }
+  .paper-tag { font-size: .7rem; padding: .2rem .4rem; }
+  .paper-tag-button { font-size: .8125rem !important; margin: 0 .375rem .375rem 0 !important; padding: .6rem .65rem; }
+}
+
+@media (hover: none) {
+  .paper-tag-button:hover { filter: none; }
 }
 </style>

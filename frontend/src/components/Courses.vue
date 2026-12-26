@@ -16,7 +16,7 @@ const courseYears = [...new Set(courses.map((course) => course.year))]
 </script>
 
 <template>
-  <div class="container mt-5" style="width: 75%">
+  <div class="container mt-5 courses" style="width: 75%">
     <div v-for="courseYear in courseYears" :key="courseYear.year" class="mb-5">
       <span style="font-size: 1.75rem; font-weight: bold">{{ courseYear.year }}</span>
       <div class="item-content mt-3">
@@ -32,3 +32,10 @@ const courseYears = [...new Set(courses.map((course) => course.year))]
     </div>
   </div>
 </template>
+
+<style scoped>
+@media (max-width: 767.98px) {
+  .courses { width: 100% !important; }
+  .courses ul { font-size: 1rem !important; line-height: 1.7; padding-left: 1.4rem; }
+}
+</style>

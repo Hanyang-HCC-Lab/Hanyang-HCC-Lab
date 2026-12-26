@@ -100,9 +100,13 @@ export default {
     newEntryId() {
       return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     },
+    // 페이지를 떠나는 순간에는 배치가 바뀌어 scrollY가 어긋나므로 미리 기억
+    trackScroll() {
+      this.scrollTop = scrollY;
+    },
     saveScroll() {
       try {
-        sessionStorage.setItem(SCROLL_KEY + this.entryId, String(scrollY));
+        sessionStorage.setItem(SCROLL_KEY + this.entryId, String(this.scrollTop));
       } catch {
         // 저장소를 쓸 수 없으면 위치 복원만 생략
       }
@@ -123,12 +127,15 @@ export default {
     this.entryId = history.state?.id || this.newEntryId();
     history.replaceState({ id: this.entryId }, "");
     document.title = titleOf(this.page);
+    this.scrollTop = scrollY;
+    addEventListener("scroll", this.trackScroll, { passive: true });
     addEventListener("popstate", this.onPopState);
     addEventListener("pagehide", this.saveScroll);
     this.$nextTick(this.restoreScroll);
   },
 
   beforeUnmount() {
+    removeEventListener("scroll", this.trackScroll);
     removeEventListener("popstate", this.onPopState);
     removeEventListener("pagehide", this.saveScroll);
   },

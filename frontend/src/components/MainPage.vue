@@ -52,7 +52,7 @@ export default {
       />
 
       <h2
-        class="font_2 mb-5"
+        class="font_2 mb-5 recruit"
         style="font-size: 19px; line-height: 1.2em; text-align: center"
       >
         <span
@@ -71,7 +71,7 @@ export default {
                 <br />
                 <span style="letter-spacing: 0.09em"
                   >We are especially interested in students who can build
-                  systems and<br />
+                  systems and <br class="desktop-break" />
                   want to do HCI, VR or AI research (<span
                     style="text-decoration: underline"
                     ><a href="mailto:kyungsikhan@hanyang.ac.kr" target="_self"
@@ -96,7 +96,7 @@ export default {
         >
       </h2>
 
-      <div style="width: 75%; text-align: center; margin: auto">
+      <div class="intro" style="width: 75%; text-align: center; margin: auto">
         <h2
           class="font_2 mb-5"
           style="
@@ -151,7 +151,7 @@ export default {
       </h3>
     </div>
 
-    <div class="row text-center" style="width: 75%; margin: auto">
+    <div class="row text-center research" style="width: 75%; margin: auto">
       <div class="col-md-6">
         <div class="row">
           <div class="col-3" style="text-align: right">
@@ -257,7 +257,7 @@ export default {
     </div>
 
     <h2
-      class="font_2 mb-5 mt-3"
+      class="font_2 mb-5 mt-3 intro-end"
       style="
         font-size: 19px;
         line-height: 1.2em;
@@ -318,4 +318,18 @@ export default {
   text-decoration: none; /* 밑줄 제거 (원하면) */
 }
 
+</style>
+
+<style scoped>
+@media (max-width: 767.98px) {
+  .desktop-break { display: none; }
+  .recruit, .recruit span, .intro h2, .intro-end { font-size: 1.0625rem !important; letter-spacing: normal !important; line-height: 1.55 !important; }
+  .recruit { margin-bottom: 2rem !important; text-wrap: balance; }
+  .intro, .research { width: 100% !important; }
+  .intro h2 { margin-bottom: 1.25rem !important; text-align: left !important; }
+  .intro-end { margin-bottom: 2.5rem !important; text-wrap: balance; word-break: keep-all; }
+  .research > div { padding: 0; }
+  .more-button { font-size: 1rem; min-height: 48px; width: 100%; }
+  .research h4 { font-size: 1.125rem; margin-bottom: .35rem !important; }
+}
 </style>
