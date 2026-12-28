@@ -524,7 +524,7 @@
     "author": "김정현, 진승완, 노태형, 한경식.",
     "venue": "한국데이터마이닝학회 하계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2025/KDMS25_Poster_PersonaScope.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2025/KDMS25_Poster_PersonaScope.pdf"
     },
     "award": {
       "best_paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2025/2025_KDMS_%E1%84%8E%E1%85%AC%E1%84%8B%E1%85%AE%E1%84%89%E1%85%AE%E1%84%82%E1%85%A9%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AB%E1%84%89%E1%85%A1%E1%86%BC_%EA%B9%80%EC%A0%95%ED%98%84.jpg"
@@ -546,7 +546,7 @@
     "author": "Aylin Fathi, 김재훈, 한경식.",
     "venue": "한국데이터마이닝학회 하계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2025/KDMS25_Poster_LLM-based_Online_Fandom_Activity_Taxonomy_Classification.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2025/KDMS25_Poster_LLM-based_Online_Fandom_Activity_Taxonomy_Classification.pdf"
     },
     "tags": [
       "hai",
@@ -697,7 +697,7 @@
     "author": "최윤선, 정다영, 김보관, 한경식.",
     "venue": "한국데이터마이닝학회 추계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%8E%E1%85%AC%E1%84%8B%E1%85%B2%E1%86%AB%E1%84%89%E1%85%A5%E1%86%AB.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%8E%E1%85%AC%E1%84%8B%E1%85%B2%E1%86%AB%E1%84%89%E1%85%A5%E1%86%AB.pdf"
     },
     "award": {
       "grand_paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/2024_KDMS_%E1%84%82%E1%85%A9%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AB%E1%84%83%E1%85%A2%E1%84%89%E1%85%A1%E1%86%BC_%E1%84%8E%E1%85%AC%E1%84%8B%E1%85%B2%E1%86%AB%E1%84%89%E1%85%A5%E1%86%AB.jpg"
@@ -719,7 +719,7 @@
     "author": "손비진, 박소현, 김재훈, 한경식.",
     "venue": "한국데이터마이닝학회 추계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%89%E1%85%A9%E1%86%AB%E1%84%87%E1%85%B5%E1%84%8C%E1%85%B5%E1%86%AB.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%89%E1%85%A9%E1%86%AB%E1%84%87%E1%85%B5%E1%84%8C%E1%85%B5%E1%86%AB.pdf"
     },
     "award": {
       "grand_paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/2024_KDMS_%E1%84%82%E1%85%A9%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AB%E1%84%83%E1%85%A2%E1%84%89%E1%85%A1%E1%86%BC_%E1%84%89%E1%85%A9%E1%86%AB%E1%84%87%E1%85%B5%E1%84%8C%E1%85%B5%E1%86%AB.jpg"
@@ -741,7 +741,7 @@
     "author": "정다영, 김보관, 최윤선, 한경식.",
     "venue": "한국데이터마이닝학회 추계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%8C%E1%85%A5%E1%86%BC%E1%84%83%E1%85%A1%E1%84%8B%E1%85%A7%E1%86%BC.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%8C%E1%85%A5%E1%86%BC%E1%84%83%E1%85%A1%E1%84%8B%E1%85%A7%E1%86%BC.pdf"
     },
     "award": {
       "best_paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/2024_KDMS_%E1%84%8E%E1%85%AC%E1%84%8B%E1%85%AE%E1%84%89%E1%85%AE%E1%84%82%E1%85%A9%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AB%E1%84%89%E1%85%A1%E1%86%BC_%E1%84%8C%E1%85%A5%E1%86%BC%E1%84%83%E1%85%A1%E1%84%8B%E1%85%A7%E1%86%BC.jpg"
@@ -763,7 +763,7 @@
     "author": "주미선, 한경식.",
     "venue": "한국데이터마이닝학회 추계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%8C%E1%85%AE%E1%84%86%E1%85%B5%E1%84%89%E1%85%A5%E1%86%AB.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%8C%E1%85%AE%E1%84%86%E1%85%B5%E1%84%89%E1%85%A5%E1%86%AB.pdf"
     },
     "award": {
       "best_paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/2024_KDMS_%E1%84%8E%E1%85%AC%E1%84%8B%E1%85%AE%E1%84%89%E1%85%AE%E1%84%82%E1%85%A9%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AB%E1%84%89%E1%85%A1%E1%86%BC_%E1%84%8C%E1%85%AE%E1%84%86%E1%85%B5%E1%84%89%E1%85%A5%E1%86%AB.jpg"
@@ -785,7 +785,7 @@
     "author": "여해인, 노태형, 진승완, 한경식.",
     "venue": "한국데이터마이닝학회 추계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%8B%E1%85%A7%E1%84%92%E1%85%A2%E1%84%8B%E1%85%B5%E1%86%AB.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%8B%E1%85%A7%E1%84%92%E1%85%A2%E1%84%8B%E1%85%B5%E1%86%AB.pdf"
     },
     "award": {
       "best_paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/2024_KDMS_%E1%84%8E%E1%85%AC%E1%84%8B%E1%85%AE%E1%84%89%E1%85%AE%E1%84%82%E1%85%A9%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AB%E1%84%89%E1%85%A1%E1%86%BC_%E1%84%8B%E1%85%A7%E1%84%92%E1%85%A2%E1%84%8B%E1%85%B5%E1%86%AB.jpg"
@@ -807,7 +807,7 @@
     "author": "김재훈, 진승완, 박소민, 박소현, 한경식.",
     "venue": "한국데이터마이닝학회 추계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%80%E1%85%B5%E1%86%B7%E1%84%8C%E1%85%A2%E1%84%92%E1%85%AE%E1%86%AB.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%80%E1%85%B5%E1%86%B7%E1%84%8C%E1%85%A2%E1%84%92%E1%85%AE%E1%86%AB.pdf"
     },
     "award": {
       "best_paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/2024_KDMS_%E1%84%8E%E1%85%AC%E1%84%8B%E1%85%AE%E1%84%89%E1%85%AE%E1%84%82%E1%85%A9%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AB%E1%84%89%E1%85%A1%E1%86%BC_%E1%84%80%E1%85%B5%E1%86%B7%E1%84%8C%E1%85%A2%E1%84%92%E1%85%AE%E1%86%AB.jpg"
@@ -829,7 +829,7 @@
     "author": "박소현, 김재훈, 박소민, 한경식.",
     "venue": "한국데이터마이닝학회 추계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%87%E1%85%A1%E1%86%A8%E1%84%89%E1%85%A9%E1%84%92%E1%85%A7%E1%86%AB.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%87%E1%85%A1%E1%86%A8%E1%84%89%E1%85%A9%E1%84%92%E1%85%A7%E1%86%AB.pdf"
     },
     "award": {
       "best_paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/2024_KDMS_%E1%84%8E%E1%85%AC%E1%84%8B%E1%85%AE%E1%84%89%E1%85%AE%E1%84%82%E1%85%A9%E1%86%AB%E1%84%86%E1%85%AE%E1%86%AB%E1%84%89%E1%85%A1%E1%86%BC_%E1%84%87%E1%85%A1%E1%86%A8%E1%84%89%E1%85%A9%E1%84%92%E1%85%A7%E1%86%AB.jpg"
@@ -851,7 +851,7 @@
     "author": "노태형, 진승완, 여해인, 한경식.",
     "venue": "한국데이터마이닝학회 추계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%82%E1%85%A9%E1%84%90%E1%85%A2%E1%84%92%E1%85%A7%E1%86%BC.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%82%E1%85%A9%E1%84%90%E1%85%A2%E1%84%92%E1%85%A7%E1%86%BC.pdf"
     },
     "tags": [
       "hai",
@@ -871,7 +871,7 @@
     "author": "박소민, 정다영, 김재훈, 한경식.",
     "venue": "한국데이터마이닝학회 추계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%87%E1%85%A1%E1%86%A8%E1%84%89%E1%85%A9%E1%84%86%E1%85%B5%E1%86%AB.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%87%E1%85%A1%E1%86%A8%E1%84%89%E1%85%A9%E1%84%86%E1%85%B5%E1%86%AB.pdf"
     },
     "tags": [
       "hai",
@@ -891,7 +891,7 @@
     "author": "정민곤, 한경식.",
     "venue": "한국데이터마이닝학회 추계학술대회.",
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%8C%E1%85%A5%E1%86%BC%E1%84%86%E1%85%B5%E1%86%AB%E1%84%80%E1%85%A9%E1%86%AB.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2024/%E1%84%83%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%90%E1%85%A5%E1%84%86%E1%85%A1%E1%84%8B%E1%85%B5%E1%84%82%E1%85%B5%E1%86%BC%E1%84%92%E1%85%A1%E1%86%A8%E1%84%92%E1%85%AC_%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5_%E1%84%8C%E1%85%A5%E1%86%BC%E1%84%86%E1%85%B5%E1%86%AB%E1%84%80%E1%85%A9%E1%86%AB.pdf"
     },
     "tags": [
       "hai",
@@ -1155,7 +1155,8 @@
       "health"
     ],
     "link": {
-      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2023/%5BD-30%5DHCIK_Mental.pdf"
+      "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2023/%5BD-30%5DHCIK_Mental.pdf",
+      "poster": "https://hcc.hanyang.ac.kr/papers/2023/2023_HCIK_Mental_Health_App_Poster.pdf"
     },
     "award": {
       "best_paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2023/HCIK_2023_best_paper_award.png"

@@ -1586,7 +1586,8 @@
     "link": {
       "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2022/%5B89%5D+AI_Augmented_Art_Psychotherapy.pdf",
       "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2022/CIKM22_sp0116_poster.pdf",
-      "ACM": "https://dl.acm.org/doi/10.1145/3511808.3557542"
+      "ACM": "https://dl.acm.org/doi/10.1145/3511808.3557542",
+      "presentation": "https://youtu.be/OzFgP5EBXVU"
     },
     "acceptance_rate": {
       "AR": 29
@@ -1821,7 +1822,9 @@
       "hai",
       "fashion"
     ],
-    "link": {},
+    "link": {
+      "slide": "https://hcc.hanyang.ac.kr/papers/2021/2021_ICNGC_Fashion_Category_Slides.pdf"
+    },
     "acceptance_rate": {},
     "award": {},
     "oral_acceptance_rate": {},
@@ -1888,7 +1891,8 @@
     "link": {
       "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2021/%5B79%5D+CSCW21_ChamberBreaker.pdf",
       "ACM": "https://dl.acm.org/doi/abs/10.1145/3479859",
-      "presentation": "https://youtu.be/GgWCM7BKAOY"
+      "presentation": "https://youtu.be/GgWCM7BKAOY",
+      "slide": "https://hcc.hanyang.ac.kr/papers/2021/2021_CSCW_ChamberBreaker_Slides.pdf"
     },
     "acceptance_rate": {},
     "award": {},
@@ -1990,7 +1994,8 @@
     "link": {
       "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2021/%5B75%5D+IEEE_VR_I_Feel_More_Engaged_When_I_Move_Deep_Learning-based_Backward_Movement_Detection_and_its_Application.pdf",
       "IEEE": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9417770",
-      "presentation": "https://www.youtube.com/watch?v=vByEPQUFGKI&ab_channel=%EB%B0%B1%EC%8A%B9%EC%9B%90"
+      "presentation": "https://www.youtube.com/watch?v=vByEPQUFGKI&ab_channel=%EB%B0%B1%EC%8A%B9%EC%9B%90",
+      "slide": "https://hcc.hanyang.ac.kr/papers/2021/2021_IEEEVR_Backward_Movement_Slides.pdf"
     },
     "acceptance_rate": {
       "AR": 23.6
@@ -2032,7 +2037,9 @@
       "dm",
       "vr"
     ],
-    "link": {},
+    "link": {
+      "slide": "https://hcc.hanyang.ac.kr/papers/2020/2020_ICNGC_NIVS_Slides.pdf"
+    },
     "acceptance_rate": {},
     "award": {},
     "oral_acceptance_rate": {},
@@ -2208,7 +2215,8 @@
     ],
     "link": {
       "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2020/%5B66%5D+HCII_Modeling_Learners'_Programming_Skills_and_Question_Levels_through_ML.pdf",
-      "DOI": "https://doi.org/10.1007/978-3-030-60703-6_36"
+      "DOI": "https://doi.org/10.1007/978-3-030-60703-6_36",
+      "poster": "https://hcc.hanyang.ac.kr/papers/2020/2020_HCII_Programming_Skills_Poster.pdf"
     },
     "acceptance_rate": {},
     "award": {},
@@ -2534,7 +2542,8 @@
     "link": {
       "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2019/%5B55%5D+VRST'19+-+Being+More+Focused+and+Engaged+in+Firefighting+Training.pdf",
       "ACM": "https://dl.acm.org/citation.cfm?id=3359996.3364268",
-      "slide": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2019/%5B55%5D+Slide-VRST'19+-+Being+More+Focused+and+Engaged+in+Firefighting+Training.pdf"
+      "slide": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2019/%5B55%5D+Slide-VRST'19+-+Being+More+Focused+and+Engaged+in+Firefighting+Training.pdf",
+      "presentation": "https://youtu.be/WHETd3HPC6k"
     },
     "acceptance_rate": {
       "AR": 21
@@ -2700,7 +2709,7 @@
     "link": {
       "paper": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2018/%5B47%5D+UbiComp_18+-+Leveraging+Mobile+Technology+to+Support+Goal+Setting+of+College+Student.pdf",
       "ACM": "https://dl.acm.org/doi/10.1145/3267305.3267653",
-      "slide": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2018/%5B47%5D+Slide-UbiComp_18+-+Leveraging+Mobile+Technology+to+Support+Goal+Setting+of+College+Student.pdf"
+      "poster": "https://astlyi.s3.ap-northeast-2.amazonaws.com/2018/%5B47%5D+Slide-UbiComp_18+-+Leveraging+Mobile+Technology+to+Support+Goal+Setting+of+College+Student.pdf"
     },
     "acceptance_rate": {},
     "award": {},
