@@ -161,7 +161,8 @@
     "link": {
       "paper": "https://hcc.hanyang.ac.kr/papers/2026/2026_EMNLP_TIGRIS.pdf",
       "poster": "https://hcc.hanyang.ac.kr/papers/2026/2026_EMNLP_TIGRIS_Poster.pdf",
-      "presentation": "https://youtu.be/7EqIzY9ANA8"
+      "presentation": "https://youtu.be/7EqIzY9ANA8",
+      "slide": "https://hcc.hanyang.ac.kr/papers/2026/2026_EMNLP_TIGRIS_Slides.pdf"
     },
     "acceptance_rate": {"AR": 29.7, "note": "Main + Findings"},
     "award": {},
