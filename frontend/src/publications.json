@@ -132,7 +132,11 @@
     "date": "December 2026.",
     "kImpact": ["컴퓨터공학분야 우수국제학술대회"],
     "tags": ["health", "nlp"],
-    "link": {},
+    "link": {
+      "paper": "https://hcc.hanyang.ac.kr/papers/2026/2026_NeurIPS_DyCon.pdf",
+      "slide": "https://hcc.hanyang.ac.kr/papers/2026/2026_NeurIPS_DyCon_Slides.pdf",
+      "poster": "https://hcc.hanyang.ac.kr/papers/2026/2026_NeurIPS_DyCon_Poster.pdf"
+    },
     "acceptance_rate": {"AR": 25.7},
     "award": {},
     "oral_acceptance_rate": {},
