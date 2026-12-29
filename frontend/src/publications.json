@@ -116,7 +116,8 @@
     "kImpact": ["SCI(E) Q3, JCR 2025 IF = 1.9"],
     "tags": ["hai", "cv"],
     "link": {
-      "DOI": "https://doi.org/10.1016/j.softx.2026.103173"
+      "DOI": "https://doi.org/10.1016/j.softx.2026.103173",
+      "paper": "https://hcc.hanyang.ac.kr/papers/2026/2026_SoftwareX_HILIPS.pdf"
     },
     "acceptance_rate": {},
     "award": {},
