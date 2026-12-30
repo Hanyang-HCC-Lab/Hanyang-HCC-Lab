@@ -3,6 +3,7 @@ import publicationInternational from "../publications.json";
 import publicationDomestic from "../publications_domestic.json";
 import { matchesTerms, searchTerms } from "../utils/paperSearch";
 import { TOPICS } from "../utils/topics";
+import { captureList } from "../utils/listMotion";
 
 // https://s3.ap-northeast-2.amazonaws.com/hcc.hanyang.ac.kr/contents/publications.json
 
@@ -97,7 +98,18 @@ export default {
     },
   },
 
+  watch: {
+    // Topic·Type을 바꿀 때만 전환 효과를 적용하고, 검색어 입력 중에는 바로 갱신
+    filterKey() {
+      const animate = captureList(this.$refs.list);
+      this.$nextTick(animate);
+    },
+  },
+
   computed: {
+    filterKey() {
+      return `${this.typeName}-${this.showTopic}`;
+    },
     terms() {
       return searchTerms(this.query);
     },
@@ -206,9 +218,12 @@ export default {
       <button v-if="otherType" type="button" @click="changeTypeToTaget(otherType.toLowerCase())">{{ years.length ? "Also found in" : "See results in" }} {{ otherType }} <span aria-hidden="true">→</span></button>
       <button v-else type="button" @click="clearSearch">Clear search</button>
     </p>
+    <div ref="list" class="paper-list">
     <div class="mb-4" v-for="{ year, papers } in years" :key="year">
       <span
+        :data-row="year"
         style="
+          display: inline-block;
           font-size: 2rem;
           font-family: 'Noto Sans KR', sans-serif;
           font-weight: 700;
@@ -217,10 +232,10 @@ export default {
       >
       <!-- Start Publications Form -->
       <div class="mb-4">
-        <transition-group name="fade" :css="!terms.length">
           <div
             v-for="paper in papers"
-            :key="paper.index"
+            :key="`${typeName}-${paper.index}`"
+            :data-row="`${typeName}-${paper.index}`"
             class="item-content mt-1 mb-2 paper"
           >
             <span class="h5">[{{ paper.index }}]&nbsp;</span>
@@ -431,9 +446,9 @@ export default {
             <br class="paper-gap" />
             <br class="paper-gap" />
           </div>
-        </transition-group>
       </div>
       <!-- End Publications Form -->
+    </div>
     </div>
   </div>
 </template>
@@ -442,6 +457,7 @@ export default {
 @import url("https://fonts.googleapis.com/css2?family=Didact+Gothic&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;1,100&display=swap");
 
+.paper-list { position: relative; }
 .paper-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
 .paper-tag { border: 0; border-radius: 999px; color: #000; font-size: .8125rem; font-weight: 600; min-height: 28px; padding: 0 .7rem; }
 .paper-tag:focus-visible { outline: 2px solid #1d5392; outline-offset: 2px; }
@@ -473,7 +489,7 @@ export default {
   gap: .45rem;
   min-height: 40px;
   padding: 0 .9rem;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 .filter-options i { border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3); height: .8rem; width: .8rem; }
 .filter-options button[aria-pressed="true"] { background: #000; border-color: #000; color: #fff; }
@@ -482,18 +498,6 @@ export default {
   .filter-options button[aria-pressed="false"]:hover { background: #f1f3f5; border-color: #000; }
   .paper-tag:hover { box-shadow: 0 0 0 1.5px #000; }
 }
-
-.fade-enter-active {
-  transition: opacity 0.8s ease;
-}
-.fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-
 
 @media (max-width: 767.98px) {
   .publications { width: 100% !important; }
