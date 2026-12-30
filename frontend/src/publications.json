@@ -136,7 +136,8 @@
     "link": {
       "paper": "https://hcc.hanyang.ac.kr/papers/2026/2026_NeurIPS_DyCon.pdf",
       "slide": "https://hcc.hanyang.ac.kr/papers/2026/2026_NeurIPS_DyCon_Slides.pdf",
-      "poster": "https://hcc.hanyang.ac.kr/papers/2026/2026_NeurIPS_DyCon_Poster.pdf"
+      "poster": "https://hcc.hanyang.ac.kr/papers/2026/2026_NeurIPS_DyCon_Poster.pdf",
+      "presentation": "https://youtu.be/GVxyGq9E-IY"
     },
     "acceptance_rate": {"AR": 25.7},
     "award": {},
