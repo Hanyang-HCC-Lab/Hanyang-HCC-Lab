@@ -44,11 +44,16 @@ export default {
     changeTopic(targetTopic) {
       this.showTopic = targetTopic;
     },
+    captureList() {
+      return captureList(this.$refs.list, document.querySelector(".footer"));
+    },
     topicsOf(paper) {
       return paper.tags.map((tag) => TOPICS.find((topic) => topic.key === tag)).filter(Boolean);
     },
     // 논문 아래 태그를 누르면 그 주제만 보여주고, 선택된 Topic이 보이도록 맨 위로 이동
     showTopicFromTop(topic) {
+      // 이동하기 전에 보고 있던 화면에서 전환이 이어지도록 먼저 기록
+      if (topic !== this.showTopic) this.capturedList = this.captureList();
       this.changeTopic(topic);
       scrollTo({ top: 0, behavior: "instant" });
     },
@@ -101,7 +106,8 @@ export default {
   watch: {
     // Topic·Type을 바꿀 때만 전환 효과를 적용하고, 검색어 입력 중에는 바로 갱신
     filterKey() {
-      const animate = captureList(this.$refs.list);
+      const animate = this.capturedList || this.captureList();
+      this.capturedList = null;
       this.$nextTick(animate);
     },
   },
@@ -489,8 +495,9 @@ export default {
   gap: .45rem;
   min-height: 40px;
   padding: 0 .9rem;
-  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
+.filter-options button:active { transform: scale(.96); }
 .filter-options i { border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3); height: .8rem; width: .8rem; }
 .filter-options button[aria-pressed="true"] { background: #000; border-color: #000; color: #fff; }
 .filter-options button:focus-visible { outline: 2px solid #1d5392; outline-offset: 2px; }
@@ -499,6 +506,10 @@ export default {
   .paper-tag:hover { box-shadow: 0 0 0 1.5px #000; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .filter-options button { transition: none; }
+  .filter-options button:active { transform: none; }
+}
 @media (max-width: 767.98px) {
   .publications { width: 100% !important; }
   .paper { margin-bottom: 1.75rem !important; }
