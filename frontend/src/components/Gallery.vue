@@ -1,6 +1,6 @@
 <script>
 import gallery from "../gallery.json";
-import { optimizedImage } from "../utils/optimizedImage";
+import { photo, preloadPhoto } from "../utils/optimizedImage";
 
 // 휴대폰에서 한 번에 보여줄 이벤트 수 (PC는 항상 전체 표시)
 const MOBILE_STEP = 12;
@@ -10,6 +10,7 @@ export default {
     return {
       gallery,
       activeImageByItem: {},
+      loadedImages: {}, // The blurred preview is removed once its photo arrives.
       touchStartByItem: {},
       mobileLimit: MOBILE_STEP,
     };
@@ -34,16 +35,28 @@ export default {
       return Math.min(current, images.length - 1);
     },
     activeImage(item) {
-      return optimizedImage(this.itemImages(item)[this.activeImageIndex(item)] || "");
+      return this.itemImages(item)[this.activeImageIndex(item)] || "";
+    },
+    photo,
+    // Fetch the photos on either side so prev/next shows them at once.
+    preloadNeighbors(item) {
+      const images = this.itemImages(item);
+      if (images.length < 2) return;
+      const current = this.activeImageIndex(item);
+      [1, -1].forEach((step) =>
+        preloadPhoto(images[(current + step + images.length) % images.length], "gallery")
+      );
     },
     stepImage(item, direction) {
       const images = this.itemImages(item);
       if (images.length < 2) return;
       const next = (this.activeImageIndex(item) + direction + images.length) % images.length;
       this.activeImageByItem[item.index] = next;
+      this.preloadNeighbors(item);
     },
     handleTouchStart(item, event) {
       this.touchStartByItem[item.index] = event.changedTouches[0]?.clientX;
+      this.preloadNeighbors(item);
     },
     handleTouchEnd(item, event) {
       const start = this.touchStartByItem[item.index];
@@ -67,10 +80,20 @@ export default {
         <div class="card img-wrapper">
           <div
             class="gallery-media"
+            @pointerenter="preloadNeighbors(item)"
+            @focusin="preloadNeighbors(item)"
             @touchstart.passive="handleTouchStart(item, $event)"
             @touchend.passive="handleTouchEnd(item, $event)"
           >
-            <img :src="activeImage(item)" :alt="item.caption" loading="lazy" decoding="async" />
+            <img
+              :key="activeImage(item)"
+              loading="lazy"
+              decoding="async"
+              v-bind="photo(activeImage(item), 'gallery')"
+              :style="loadedImages[activeImage(item)] ? { background: 'none' } : {}"
+              @load="loadedImages[activeImage(item)] = true"
+              :alt="item.caption"
+            />
             <template v-if="itemImages(item).length > 1">
               <button
                 class="gallery-nav gallery-nav-prev"

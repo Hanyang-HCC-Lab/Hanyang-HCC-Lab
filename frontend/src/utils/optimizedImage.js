@@ -2,6 +2,35 @@
 const generated = import.meta.glob("../generated/image-manifest.json", { eager: true });
 const manifest = Object.values(generated)[0]?.default || {};
 
-export function optimizedImage(url) {
-  return Object.hasOwn(manifest, url) ? `/image/optimized/${manifest[url]}` : url;
+// Width each photo is displayed at. Keep in step with the component styles.
+const sizes = {
+  // Fits inside a card 20rem high, or 4:3 of the screen width on phones.
+  gallery: (ratio) =>
+    `(max-width: 767.98px) min(100vw, ${Math.round(75 * ratio)}vw), min(400px, ${Math.round(320 * ratio)}px)`,
+  member: () => "(max-width: 768px) 39vw, min(11vw, 270px)",
+  hero: () => "min(100vw, 1296px)",
+};
+
+// Attributes for an <img>: use as v-bind="photo(url, 'gallery')".
+export function photo(url, profile) {
+  if (!Object.hasOwn(manifest, url)) return { src: url };
+  const { key, ratio, files, blur } = manifest[url];
+  const address = (file) => `/image/optimized/${key}-${file}`;
+  return {
+    // sizes and srcset come before src so the browser never starts the wrong file.
+    sizes: sizes[profile](ratio),
+    srcset: files.map((file) => `${address(file)} ${parseInt(file)}w`).join(", "),
+    src: address(files.at(-1)),
+    style: blur
+      ? { background: `center / contain no-repeat url(data:image/webp;base64,${blur})` }
+      : { aspectRatio: `auto ${ratio}` },
+  };
+}
+
+const requested = new Set();
+export function preloadPhoto(url, profile) {
+  if (!url || requested.has(url)) return;
+  requested.add(url);
+  const { style, ...attributes } = photo(url, profile);
+  Object.assign(new Image(), attributes);
 }
